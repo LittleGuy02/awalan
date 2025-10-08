@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curriculum Vitae - Nama Anda</title>
+  <!--
+    File ini ditulis untuk programmer pemula:
+    - Semua CSS ada di dalam <style> supaya mudah dicopy-paste
+    - Ganti teks dan gambar sesuai data kamu
+    - Simpan file ini sebagai `index.html` lalu buka di browser untuk preview
+  -->
+
+  <!-- Google Font (opsional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ----- Reset sederhana ----- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; line-height: 1.5; color: #0f172a; background: #f8fafc; }
+
+    /* ----- Container utama ----- */
+    .container { max-width: 1000px; margin: 32px auto; background: white; border-radius: 12px; box-shadow: 0 8px 30px rgba(2,6,23,0.08); overflow: hidden; }
+    .grid { display: grid; grid-template-columns: 320px 1fr; gap: 0; }
+
+    /* ----- Sidebar (kiri) ----- */
+    .sidebar { background: linear-gradient(180deg, #0ea5a4 0%, #06b6d4 100%); color: white; padding: 28px; }
+    .profile-pic { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,0.12); }
+    .name { margin-top: 18px; font-size: 20px; font-weight: 700; }
+    .role { font-size: 14px; opacity: 0.95; margin-top: 6px; }
+    .sidebar-section { margin-top: 18px; }
+    .muted { opacity: 0.95; font-size: 13px; }
+    .contact-item { margin-top: 10px; font-size: 14px; word-break: break-word; }
+
+    .skill { margin-top: 10px; }
+    .skill > label { display: block; font-size: 13px; margin-bottom: 6px; }
+    .skill > .bar { height: 8px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
+    .skill > .bar > .fill { height: 100%; border-radius: 999px; background: rgba(255,255,255,0.95); }
+
+    /* ----- Konten utama (kanan) ----- */
+    .main { padding: 28px 30px; }
+    .section { margin-bottom: 18px; }
+    .section h2 { font-size: 18px; margin-bottom: 10px; color: #0f172a; }
+    .section p { color: #334155; font-size: 14px; }
+
+    /* ----- Cards untuk pengalaman, pendidikan ----- */
+    .card { background: #fff; border: 1px solid #e6eef6; padding: 14px; border-radius: 10px; margin-bottom: 12px; }
+    .job-title { font-weight: 600; }
+    .job-meta { font-size: 13px; color: #64748b; margin-top: 4px; }
+    .bullet { margin-top: 8px; font-size: 14px; color: #334155; }
+
+    /* ----- Projects grid ----- */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .project { border-radius: 8px; padding: 12px; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #eef2f7; }
+    .project h3 { font-size: 15px; margin-bottom: 6px; }
+
+    /* ----- Footer kecil di konten ----- */
+    .download-btn { display: inline-block; margin-top: 6px; padding: 10px 14px; border-radius: 8px; background: #0f172a; color: white; text-decoration: none; font-weight: 600; }
+
+    /* ----- Responsive: layar kecil ----- */
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+      .sidebar { display: flex; gap: 14px; align-items: center; }
+      .sidebar-section { margin-top: 12px; }
+      .projects { grid-template-columns: 1fr; }
+      .main { padding: 18px; }
+    }
+
+    /* Small polish */
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="grid">
+
+      <!-- SIDEBAR / KIRI -->
+      <aside class="sidebar">
+        <!-- Ganti "profile.jpg" dengan foto kamu, atau hapus tag <img> jika tidak ada foto -->
+        <img class="profile-pic" src="profile.jpg" alt="Foto Anda">
+        <div class="name">Nama Lengkap Anda</div>
+        <div class="role">Posisi yang Diinginkan • Kota, Negara</div>
+
+        <div class="sidebar-section">
+          <div class="muted">Tentang Singkat</div>
+          <p class="muted" style="margin-top:6px; font-size:14px;">Saya adalah [sebutkan 1 kalimat inti: contoh: siswa SMA jurusan TKJ / front-end developer pemula / freelancer desain UI]. Senang mengerjakan proyek nyata, cepat belajar, dan komunikasi baik.</p>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="muted">Kontak</div>
+          <div class="contact-item">📧 email@example.com</div>
+          <div class="contact-item">📱 +62 812 3456 7890</div>
+          <div class="contact-item">🌐 github.com/username</div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="muted">Keterampilan</div>
+          <!-- Untuk pemula: gunakan bar sederhana untuk menunjukkan kemampuan -->
+          <div class="skill">
+            <label>HTML &amp; CSS</label>
+            <div class="bar"><div class="fill" style="width:92%"></div></div>
+          </div>
+          <div class="skill">
+            <label>JavaScript</label>
+            <div class="bar"><div class="fill" style="width:70%"></div></div>
+          </div>
+          <div class="skill">
+            <label>Git &amp; GitHub</label>
+            <div class="bar"><div class="fill" style="width:64%"></div></div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="muted">Bahasa</div>
+          <div class="muted" style="margin-top:8px;">Bahasa Indonesia (native)<br/>English (intermediate)</div>
+        </div>
+
+      </aside>
+
+      <!-- KANAN / MAIN CONTENT -->
+      <main class="main">
+
+        <section class="section">
+          <h1 style="font-size:22px;">Nama Lengkap Anda</h1>
+          <div style="color:#64748b; margin-top:6px;">Front-end Developer | Pelajar SMA | Freelancer</div>
+        </section>
+
+        <section class="section">
+          <h2>Ringkasan Profesional</h2>
+          <p>Seorang [peran singkat] yang berpengalaman mengerjakan proyek kecil dan tugas sekolah, memiliki pemahaman kuat pada HTML, CSS, dan dasar JavaScript. Terbiasa bekerja tim dan menjaga deadline.</p>
+        </section>
+
+        <section class="section">
+          <h2>Pengalaman Kerja / Proyek</h2>
+
+          <div class="card">
+            <div class="job-title">Front-end Intern / Proyek Freelance</div>
+            <div class="job-meta">Jan 2024 — Sekarang • Remote</div>
+            <div class="bullet">• Membangun website portfolio sederhana menggunakan HTML &amp; CSS.</div>
+            <div class="bullet">• Berkolaborasi dengan klien untuk mendesain UI yang responsif.</div>
+          </div>
+
+          <div class="card">
+            <div class="job-title">Proyek Sekolah: Sistem Informasi Sederhana</div>
+            <div class="job-meta">Sep 2023 — Des 2023</div>
+            <div class="bullet">• Mengembangkan tampilan depan dan dokumentasi proyek.</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Pendidikan</h2>
+          <div class="card">
+            <div class="job-title">SMA Negeri Contoh</div>
+            <div class="job-meta">2019 — 2025 • Jurusan TKJ / RPL / IPA</div>
+            <div class="bullet">• Kegiatan: OSIS, Klub Programming</div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Proyek dan Portofolio</h2>
+          <div class="projects">
+            <div class="project">
+              <h3>Website Portfolio</h3>
+              <div style="font-size:13px; color:#64748b;">HTML &amp; CSS • Responsive</div>
+              <p style="margin-top:8px; font-size:14px;">Deskripsi singkat: situs yang menampilkan proyek, skill, dan kontak.</p>
+            </div>
+            <div class="project">
+              <h3>Aplikasi To-Do (UI)</h3>
+              <div style="font-size:13px; color:#64748b;">Design &amp; Prototipe</div>
+              <p style="margin-top:8px; font-size:14px;">Deskripsi singkat: prototipe UI untuk aplikasi manajemen tugas.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Keunggulan</h2>
+          <ul style="margin-top:8px; color:#334155;">
+            <li>Mudah belajar hal baru dan cepat adaptasi.</li>
+            <li>Memiliki keterampilan komunikasi dan kerja tim.</li>
+            <li>Detail-oriented pada desain dan tampilan.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2>Referensi</h2>
+          <p>Referensi tersedia jika diminta — guru atau mentor proyek sebelumnya.</p>
+          <a class="download-btn" href="mailto:email@example.com?subject=Request%20CV%20-%20Nama%20Anda">Minta CV / Kontak</a>
+        </section>
+
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Catatan untuk pemula:
+       1) Ganti semua teks contoh (Nama Lengkap Anda, kontak, dsb.)
+       2) Ganti foto profile.jpg dengan file foto kamu atau hapus tag <img>
+       3) Untuk membuat file: simpan ini sebagai index.html lalu buka di browser
+       4) Kalau mau cetak PDF: tekan Ctrl+P di browser, pilih "Save as PDF"
+  -->
+</body>
+</html>
